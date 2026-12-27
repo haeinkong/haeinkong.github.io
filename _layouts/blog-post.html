@@ -1,0 +1,22 @@
+---
+layout: blog
+---
+<article class="note">
+  <a class="back-link" href="{{ '/blog/' | relative_url }}">← All research notes</a>
+  <header class="note-header">
+    <div class="post-meta">
+      <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%b %d, %Y" }}</time>
+      {% if page.post_type %}<span class="meta-dot" aria-hidden="true">·</span><span>{{ page.post_type | escape }}</span>{% endif %}
+    </div>
+    <h1>{{ page.title | escape }}</h1>
+    {% if page.description %}<p class="note-description">{{ page.description | escape }}</p>{% endif %}
+    {% if page.tags.size > 0 %}
+      <ul class="post-tags" aria-label="Topics">
+        {% for tag in page.tags %}<li>{{ tag | escape }}</li>{% endfor %}
+      </ul>
+    {% endif %}
+  </header>
+  <div class="note-content">
+    {{ content }}
+  </div>
+</article>

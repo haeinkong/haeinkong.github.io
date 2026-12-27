@@ -1,0 +1,36 @@
+---
+layout: blog
+title: Research Notes
+description: Notes and reflections on AI manipulation, persuasion, and safety.
+permalink: /blog/
+---
+<section class="archive-header">
+  <h1>{{ page.title | escape }}</h1>
+  <p>{{ page.description | escape }}</p>
+</section>
+
+{% assign posts = site.categories.manipulation %}
+{% if posts and posts.size > 0 %}
+  <section aria-labelledby="latest-notes">
+    <h2 id="latest-notes" class="archive-heading">Latest notes</h2>
+    <div class="post-list">
+      {% for post in posts %}
+        <article class="post-preview">
+          <div class="post-meta">
+            <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%b %d, %Y" }}</time>
+            {% if post.post_type %}<span class="meta-dot" aria-hidden="true">·</span><span>{{ post.post_type | escape }}</span>{% endif %}
+          </div>
+          <h3><a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a></h3>
+          {% if post.description %}<p>{{ post.description | escape }}</p>{% endif %}
+          {% if post.tags.size > 0 %}
+            <ul class="post-tags" aria-label="Topics">
+              {% for tag in post.tags %}<li>{{ tag | escape }}</li>{% endfor %}
+            </ul>
+          {% endif %}
+        </article>
+      {% endfor %}
+    </div>
+  </section>
+{% else %}
+  <p class="empty-state">New research notes will appear here.</p>
+{% endif %}

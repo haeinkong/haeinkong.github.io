@@ -1,0 +1,4 @@
+<nav class="{{ include.nav_class | default: 'research-nav' }}" aria-label="Main navigation">
+  <a href="{{ '/' | relative_url }}"{% if include.active == 'home' %} aria-current="page"{% endif %}>Home</a>
+  <a href="{{ '/blog/' | relative_url }}"{% if include.active == 'blog' %} class="active"{% endif %}{% if page.url == '/blog/' %} aria-current="page"{% endif %}>Blog</a>
+</nav>
